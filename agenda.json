@@ -94,7 +94,7 @@
       "track": "Build",
       "trackColor": "#0B7A70",
       "preview": "Build agents that run your line-of-business processes: agents plus workflows and multi-agent systems.",
-      "description": "Where process experts, partners and IT build agents for line-of-business work: agents plus deterministic workflows and multi-agent systems that take on real business processes, with governance through Agent 365.",
+      "description": "Where process experts, partners and IT build agents for line-of-business work: agents plus deterministic workflows and multi-agent systems, each with its own Entra Agent ID and governance through Agent 365.",
       "speakers": [
         {
           "name": "Keith Brock",
@@ -154,7 +154,7 @@
       "track": "Govern",
       "trackColor": "#6B4FBB",
       "preview": "See, govern and secure every agent, with new agent-specific identity and risk controls.",
-      "description": "See the newest ways to get visibility and control across your whole AI estate in one place, including agent-specific identity and risk controls that restrict a risky agent while keeping the employee's own access.",
+      "description": "More than 50 million agents are registered in Agent 365. See the newest ways to get visibility and control across your AI estate, including agent-specific identity and risk controls that restrict a risky agent while keeping the employee's own access.",
       "speakers": [
         {
           "name": "Miguel Valdes",
@@ -210,16 +210,15 @@
       "end": "4:30",
       "type": "session",
       "id": "partner",
-      "title": "Insight's Client Zero: AI Transformation Journey",
+      "title": "Partner Session (Insight)",
       "track": "Partner",
       "trackColor": "#475569",
-      "preview": "Two years of AI transformation on Insight's own workforce: the operating model, Copilot at scale and lessons learned.",
-      "description": "Insight made itself \"Client Zero\": more than two years of AI transformation on its own workforce, before advising anyone else. What they'll share:\n- The operating model that made it stick: an AI Center of Excellence, a champion network, hands-on enablement, and governance with measurement.\n- How to pick the lightest tool for each job, from Copilot Chat and Copilot in your apps to Cowork and purpose-built agents.\n- FinOps for AI: fund the use case, not the job title, and raise or lower usage limits based on proven value.\n- Running thousands of teammate-built agents on one control foundation with Agent 365.\n- Lessons learned, from getting data ready first to why activity isn't the same as impact.",
+      "preview": "A partner's view on putting Copilot to work. Session details coming soon.",
+      "description": "Session details coming soon.",
       "speakers": [
         {
-          "name": "Giri Gnanamani",
-          "role": "Sr. Digital Transformation Executive, Insight",
-          "photo": "assets/speakers/giri.jpg"
+          "name": "Insight Enterprise",
+          "role": "Partner"
         }
       ]
     },
