@@ -1,190 +1,232 @@
 {
-  "eyebrow": "Agenda · Microsoft AI Day @ JPMC",
-  "title": "How the day runs",
-  "dateLabel": "[NEXT VISIT DATE]",
-  "date": "",
-  "location": "JPMorgan Chase · 8181 Communications Pkwy, Plano, TX 75024",
-  "updated": "",
-  "sections": [
+  "event": "The Copilot Work Engine Showcase | Dallas",
+  "tagline": "Delegate, Build & Automate",
+  "date": "2026-12-10",
+  "timezone": "America/Chicago",
+  "hours": "10:00 AM – 4:30 PM CT, happy hour until 6:00 PM",
+  "venue": {
+    "name": "Microsoft Las Colinas 1 (LC1)",
+    "address": "7000 N. State Highway 161, Irving, TX 75039",
+    "phone": "469-775-0000"
+  },
+  "links": {
+    "register": "https://aka.ms/Dallas-Copilot-Engine",
+    "visitorGuide": "https://aka.ms/visitor-guide",
+    "pdf": "assets/Copilot-Work-Engine-Showcase-Dallas-One-Pager.pdf"
+  },
+  "notes": [
+    "Light breakfast and coffee from 10:00.",
+    "Bring your own laptop with a modern browser.",
+    "Everyone registers individually and joins the waitlist first; a confirmation email follows once approved."
+  ],
+  "agenda": [
     {
-      "title": "The full day",
-      "note": "Times are Central Time.",
-      "rows": [
+      "start": "10:00",
+      "end": "10:15",
+      "type": "session",
+      "id": "keynote",
+      "title": "Post-Ignite Keynote",
+      "track": "Keynote",
+      "trackColor": "#4338CA",
+      "preview": "Copilot is becoming an operating system for work. Here's what changed at Ignite and why it matters to you.",
+      "description": null,
+      "speakers": [
         {
-          "type": "highlight",
-          "start": "09:00",
-          "end": "12:00",
-          "label": "White Glove Sessions · By invitation",
-          "title": "Executive 1:1 briefings",
-          "subtitle": "Three private 60-minute sessions, scheduled through your AI Champion’s office",
-          "details": "",
-          "link": {
-            "text": "",
-            "url": ""
-          },
-          "room": "",
-          "teams": ""
+          "name": "Avery Freese",
+          "role": "Sr. Specialist",
+          "photo": "assets/speakers/avery-freese.jpg"
         },
         {
-          "type": "break",
-          "start": "12:00",
-          "end": "13:00",
-          "label": "",
-          "title": "Lunch break",
-          "subtitle": "",
-          "details": "",
-          "link": {
-            "text": "",
-            "url": ""
-          },
-          "room": "",
-          "teams": ""
-        },
-        {
-          "type": "highlight",
-          "start": "13:00",
-          "end": "14:30",
-          "label": "Copilot Pulse",
-          "title": "What’s new in Copilot and Cowork, live",
-          "subtitle": "See the full breakdown below",
-          "details": "",
-          "link": {
-            "text": "Reserve a seat",
-            "url": "https://aka.ms/Copilot-Clinics-JPMC"
-          },
-          "room": "[PULSE ROOM]",
-          "teams": "[PULSE TEAMS LINK]"
-        },
-        {
-          "type": "break",
-          "start": "14:30",
-          "end": "15:00",
-          "label": "",
-          "title": "Break",
-          "subtitle": "",
-          "details": "",
-          "link": {
-            "text": "",
-            "url": ""
-          },
-          "room": "",
-          "teams": ""
-        },
-        {
-          "type": "split",
-          "start": "15:00",
-          "end": "17:00",
-          "label": "",
-          "title": "",
-          "subtitle": "",
-          "details": "",
-          "link": {
-            "text": "",
-            "url": ""
-          },
-          "cards": [
-            {
-              "label": "Copilot Clinic · Booked",
-              "title": "15-minute consults on your real work",
-              "link": {
-                "text": "Book a slot",
-                "url": "https://aka.ms/Copilot-Clinics-JPMC"
-              }
-            },
-            {
-              "label": "Copilot Clinic · Walk-ins",
-              "title": "Walk-ins welcome if there’s an opening",
-              "link": {
-                "text": "",
-                "url": ""
-              }
-            }
-          ],
-          "room": "[CLINIC ROOM]",
-          "teams": "[CLINIC TEAMS LINK]"
+          "name": "Clay Silliman",
+          "role": "Sr. Account Executive",
+          "photo": "assets/speakers/clay-silliman.jpg"
         }
       ]
     },
     {
-      "title": "Copilot Pulse · This week",
-      "note": "The Pulse topics change every visit.",
-      "rows": [
+      "start": "10:15",
+      "end": "11:00",
+      "type": "session",
+      "id": "copilot",
+      "title": "Copilot Ignite Updates",
+      "track": "Copilot",
+      "trackColor": "#0F6CBD",
+      "preview": "Home, Office in Copilot, Workspaces and Today: one app where people and agents work together.",
+      "description": "The new Copilot app brings Chat, Cowork, Code and Office into one place. See Home route work to the right experience, Workspaces where people and agents collaborate, and Today, your priorities across Microsoft 365.",
+      "speakers": [
         {
-          "type": "normal",
-          "start": "13:00",
-          "end": "13:10",
-          "label": "",
-          "title": "Welcome and what changed since the last visit",
-          "subtitle": "Danny Dias, Microsoft",
-          "details": "",
-          "link": {
-            "text": "",
-            "url": ""
-          },
-          "room": "",
-          "teams": ""
-        },
-        {
-          "type": "normal",
-          "start": "13:10",
-          "end": "13:40",
-          "label": "",
-          "title": "Live demo: [FEATURE 1]",
-          "subtitle": "[One line on why it matters]",
-          "details": "[What you’ll see, step by step]",
-          "link": {
-            "text": "",
-            "url": ""
-          },
-          "room": "",
-          "teams": ""
-        },
-        {
-          "type": "normal",
-          "start": "13:40",
-          "end": "14:10",
-          "label": "",
-          "title": "Live demo: [FEATURE 2]",
-          "subtitle": "[One line on why it matters]",
-          "details": "[What you’ll see, step by step]",
-          "link": {
-            "text": "",
-            "url": ""
-          },
-          "room": "",
-          "teams": ""
-        },
-        {
-          "type": "highlight",
-          "start": "14:10",
-          "end": "14:25",
-          "label": "Cost Corner",
-          "title": "What AI really costs",
-          "subtitle": "Credits, usage and the spending controls that keep costs predictable",
-          "details": "",
-          "link": {
-            "text": "",
-            "url": ""
-          },
-          "room": "",
-          "teams": ""
-        },
-        {
-          "type": "normal",
-          "start": "14:25",
-          "end": "14:30",
-          "label": "",
-          "title": "Q&A and next steps",
-          "subtitle": "",
-          "details": "",
-          "link": {
-            "text": "",
-            "url": ""
-          },
-          "room": "",
-          "teams": ""
+          "name": "Miguel Valdes",
+          "role": "Sr. Solution Engineer",
+          "photo": "assets/speakers/miguel-valdes.jpg"
         }
       ]
+    },
+    {
+      "start": "11:00",
+      "end": "11:45",
+      "type": "session",
+      "id": "cowork",
+      "title": "Cowork Ignite Updates",
+      "track": "Copilot",
+      "trackColor": "#0F6CBD",
+      "preview": "Office in Cowork, app creation, and new role skills for Legal, Finance, Sales, Capital Markets and more.",
+      "description": "Hand off real work and get finished files back. Office in Cowork, app creation, and new role-based skills for Legal, Finance, Sales, Capital Markets and more, with Cowork pausing for your approval at key checkpoints.",
+      "speakers": [
+        {
+          "name": "Danny Dias",
+          "role": "Principal AI Solutions Engineer",
+          "photo": "assets/speakers/danny-dias.jpg"
+        }
+      ]
+    },
+    {
+      "start": "11:45",
+      "end": "12:15",
+      "type": "break",
+      "title": "Lunch"
+    },
+    {
+      "start": "12:15",
+      "end": "1:00",
+      "type": "session",
+      "id": "studio",
+      "title": "Copilot Studio",
+      "track": "Build",
+      "trackColor": "#0B7A70",
+      "preview": "Build agents that run your line-of-business processes: agents plus workflows and multi-agent systems.",
+      "description": "Where process experts, partners and IT build agents for line-of-business work: agents plus deterministic workflows and multi-agent systems, each with its own Entra Agent ID and governance through Agent 365.",
+      "speakers": [
+        {
+          "name": "Keith Brock",
+          "role": "Principal AI Solutions Engineer",
+          "photo": "assets/speakers/keith-brock.jpg"
+        }
+      ]
+    },
+    {
+      "start": "1:00",
+      "end": "1:30",
+      "type": "session",
+      "id": "autopilot",
+      "title": "Autopilot Ignite Updates",
+      "track": "Copilot",
+      "trackColor": "#0F6CBD",
+      "preview": "Your digital teammate: give it a name, a role and a goal, and it keeps recurring work moving.",
+      "description": "A persistent, proactive agent with a name, a role and a goal. It manages recurring work and moves projects forward on its own, and it checks with you before key actions.",
+      "speakers": [
+        {
+          "name": "Jyoti Rathod",
+          "role": "Sr. Business Strategy",
+          "photo": "assets/speakers/jyoti-rathod.jpg"
+        }
+      ]
+    },
+    {
+      "start": "1:30",
+      "end": "2:00",
+      "type": "session",
+      "id": "coderun",
+      "title": "Copilot Code & Runtime Managed Host",
+      "track": "Build",
+      "trackColor": "#0B7A70",
+      "preview": "Describe an app in plain language and watch Copilot build it, then see where it runs: inside your tenant, under IT control.",
+      "description": "No backlog, no blank editor. Describe the dashboard, tracker or small business app you need and Copilot Code builds it. Then see where it lives: apps built in Cowork, Code and Copilot Studio run inside your Microsoft 365 tenant under IT governance, with sharing and live data connections.",
+      "speakers": [
+        {
+          "name": "Danny Dias",
+          "role": "Principal AI Solutions Engineer",
+          "photo": "assets/speakers/danny-dias.jpg"
+        }
+      ]
+    },
+    {
+      "start": "2:00",
+      "end": "2:10",
+      "type": "break",
+      "title": "Break"
+    },
+    {
+      "start": "2:10",
+      "end": "2:45",
+      "type": "session",
+      "id": "a365",
+      "title": "Agent 365 Ignite Updates",
+      "track": "Govern",
+      "trackColor": "#6B4FBB",
+      "preview": "See, govern and secure every agent, with new agent-specific identity and risk controls.",
+      "description": "More than 50 million agents are registered in Agent 365. See the newest ways to get visibility and control across your AI estate, including agent-specific identity and risk controls that restrict a risky agent while keeping the employee's own access.",
+      "speakers": [
+        {
+          "name": "Miguel Valdes",
+          "role": "Sr. Solution Engineer",
+          "photo": "assets/speakers/miguel-valdes.jpg"
+        }
+      ]
+    },
+    {
+      "start": "2:45",
+      "end": "3:05",
+      "type": "session",
+      "id": "leader",
+      "title": "Leaderboard App",
+      "track": "FinOps",
+      "trackColor": "#2E8540",
+      "preview": "The NEW FinOps Leaderboard App: end-to-end visibility into AI spend, usage and forecast.",
+      "description": "One view of every AI dollar. See licensed Copilot and usage-based services, such as Cowork, agents and GitHub Copilot, side by side. Track spend against budget with a quarter-end forecast, catch accelerating burn rates early, and see which service, use case and AI model drive the most cost.",
+      "speakers": [
+        {
+          "name": "Zackary Evanson",
+          "role": "Sr. Solution Engineer",
+          "photo": "assets/speakers/zackary-evanson.jpg"
+        }
+      ]
+    },
+    {
+      "start": "3:05",
+      "end": "3:50",
+      "type": "session",
+      "id": "cost",
+      "title": "Cost Management Center",
+      "track": "FinOps",
+      "trackColor": "#2E8540",
+      "preview": "FinOps for Copilot: spending policies, limits, alerts and hard caps for usage-based AI.",
+      "description": "Cowork, Code and Autopilot are billed by usage, so cost control matters. Learn how spending policies, limits, alerts and hard caps work, how prepaid and pay-as-you-go credits fit together, and how admins track consumption.",
+      "speakers": [
+        {
+          "name": "Ryan Jones",
+          "role": "VP, Managed Platform AI FinOps",
+          "photo": "assets/speakers/ryan-jones.jpg"
+        }
+      ]
+    },
+    {
+      "start": "3:50",
+      "end": "4:00",
+      "type": "break",
+      "title": "Break"
+    },
+    {
+      "start": "4:00",
+      "end": "4:30",
+      "type": "session",
+      "id": "partner",
+      "title": "Partner Session (Insight)",
+      "track": "Partner",
+      "trackColor": "#475569",
+      "preview": "A partner's view on putting Copilot to work. Session details coming soon.",
+      "description": "Session details coming soon.",
+      "speakers": [
+        {
+          "name": "Insight Enterprise",
+          "role": "Partner"
+        }
+      ]
+    },
+    {
+      "start": "4:30",
+      "end": "6:00",
+      "type": "break",
+      "title": "Happy Hour, on site at LC1"
     }
   ]
 }
