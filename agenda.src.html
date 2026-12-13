@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This week’s agenda · AI Day with Microsoft</title>
+<meta name="description" content="This week’s Copilot Pulse agenda and Copilot Clinic times at the JPMorgan Chase Plano office.">
+<style>
+@font-face { font-family: 'Selawik'; src: url(assets/Selawik-Regular.ttf); font-weight: 400; }
+@font-face { font-family: 'Selawik'; src: url(assets/Selawik-Bold.ttf); font-weight: 600 800; }
+:root { --ink:#31373D; --bronze:#936845; --soft:#5A5F66; --mute:#8A8F95; --line:#E6DED3; --bg:#F7F6F3; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: FONTSTACK; color: var(--ink); background: var(--bg); line-height: 1.45; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.wrap { position: relative; max-width: 880px; margin: 0 auto; padding: 0 24px 40px; }
+.map { position: absolute; left: calc(100% - 190px); top: 120px; width: 420px; opacity: .14; pointer-events: none; }
+.plano { position: absolute; left: calc(100% - 190px + 310px); top: 247px; transform: translate(-50%, -22px); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+.plano svg { width: 38px; height: 38px; } .plano b { font-size: 18px; letter-spacing: 5px; color: var(--bronze); }
+
+header { display: flex; align-items: center; gap: 18px; padding: 30px 0; }
+.logos { display: flex; align-items: flex-start; gap: 16px; }
+.logos .ms { height: 28px; display: block; } .logos .sep { width: 1.5px; height: 28px; background: #C9BFB2; align-self: center; } .logos .jpm { height: 27px; margin-top: 4.5px; display: block; }
+.back { margin-left: auto; font-size: 15px; font-weight: 700; color: var(--bronze); }
+.back:hover { text-decoration: underline; }
+
+h1 { position: relative; margin: 36px 0 6px; font-size: clamp(36px, 6vw, 52px); letter-spacing: -1.5px; line-height: 1.1; }
+.meta { position: relative; font-size: 17px; color: var(--soft); }
+.updated { margin-top: 4px; font-size: 13px; color: var(--mute); }
+
+section { position: relative; margin-top: 46px; scroll-margin-top: 20px; }
+.sh { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--bronze); flex-wrap: wrap; }
+.sh .ico { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex: none; }
+.sh .ico svg { width: 17px; height: 17px; }
+.modes { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 15px; color: var(--mute); }
+.mode, .mode a { display: inline-flex; align-items: center; gap: 8px; }
+.mode svg { width: 16px; height: 16px; flex: none; } .mode img { width: 17px; height: 17px; flex: none; }
+.mode b { color: var(--ink); font-weight: 600; }
+.mode a:hover b { text-decoration: underline; }
+
+.list { margin-top: 14px; }
+.row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.row:first-child { border-top: 1px solid var(--line); }
+.row .t { font-size: 16px; font-weight: 600; color: var(--mute); padding-top: 2px; }
+.row.cost .t { color: var(--bronze); }
+.row .h { font-size: 19px; font-weight: 700; }
+.row .d { font-size: 15.5px; color: var(--soft); margin-top: 2px; }
+.tagc { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--soft); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 4px; }
+.tagc img, .tagc .ci { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+.tagc .ci { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #F46B4A, #D9365E); }
+
+.rec { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px 4px 8px; border-radius: 999px; vertical-align: middle; }
+.rec.on { background: #FCEBEA; color: #B3261E; }
+.rec.on i { width: 8px; height: 8px; border-radius: 50%; background: #D93025; box-shadow: 0 0 0 3px rgba(217,48,37,.18); }
+.rec.off { background: #EEF0F2; color: #5A5F66; }
+.rec svg { width: 13px; height: 13px; }
+.pastl { display: inline-block; margin: 18px 0 0 16px; font-size: 15px; font-weight: 700; color: var(--bronze); } .pastl:hover { text-decoration: underline; }
+.note { margin-top: 12px; font-size: 16px; color: var(--soft); }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.slot { display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; transition: border-color .15s, transform .15s; }
+a.slot:hover { border-color: var(--bronze); transform: translateY(-1px); }
+.slot b { font-size: 17px; } .slot span { font-size: 13px; color: var(--mute); }
+.slot.past { opacity: .5; }
+.slot.taken { opacity: .6; background: #F3EFE9; border-style: dashed; }
+.slot.taken span:last-child { font-weight: 700; color: var(--bronze); }
+.slot.nextopen { border-color: transparent; }
+.slot.nextopen .tag { position: absolute; top: -9px; right: 12px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; background: var(--bronze); border-radius: 999px; padding: 2px 8px; }
+.slot { position: relative; }
+a.slot:not(.past) .sd { animation-delay: calc(var(--i, 0) * .25s); }
+.agdates { margin-top: 18px; margin-bottom: 14px; }
+.sh .shine { color: var(--bronze); }
+.btn.off { background: #E7E4DF; color: #8A8F95; pointer-events: none; box-shadow: none; }
+.notice { position: relative; display: flex; align-items: center; gap: 10px; margin-top: 18px; background: #FFF4E0; color: #7A5536; border: 1px solid #F0D9B5; border-radius: 12px; padding: 12px 16px; font-size: 16px; font-weight: 600; }
+.notice svg { width: 18px; height: 18px; flex: none; }
+.slot .sd { font-size: 12px; font-weight: 700; letter-spacing: .5px; color: var(--bronze); text-transform: uppercase; }
+.btn { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; border: 0; cursor: pointer; font-family: inherit; }
+.btn:hover { box-shadow: 0 6px 16px rgba(49,55,61,.2); }
+footer { margin-top: 50px; font-size: 13px; color: #9A9EA3; }
+
+/* ---------- edit mode (agenda.html?edit) ---------- */
+.editbar { display: none; position: sticky; top: 0; z-index: 20; background: var(--ink); color: #fff; padding: 10px 16px; gap: 8px; flex-wrap: wrap; align-items: center; }
+body.editing .editbar { display: flex; }
+.editbar .status { margin-right: auto; font-size: 13px; color: #C9CDD2; }
+.ebtn { font: inherit; font-size: 13px; font-weight: 700; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; }
+.ebtn.primary { background: var(--bronze); border-color: var(--bronze); }
+.ed { display: none; } body.editing .ed { display: flex; } body.editing .vw { display: none; }
+body.editing [contenteditable] { outline: 1.5px dashed rgba(147,104,69,.5); outline-offset: 3px; border-radius: 4px; min-width: 30px; cursor: text; }
+body.editing [contenteditable]:focus { outline: 2px solid var(--bronze); background: #fff; }
+body.editing [contenteditable]:empty::before { content: attr(data-ph); color: #A0A6AD; }
+.fields { flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 12px; padding: 12px 14px; background: #fff; border: 1.5px dashed #CDBBA7; border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--soft); }
+.fields label { display: inline-flex; align-items: center; gap: 6px; }
+.fields input, .fields select, .rowtools input, .rowtools select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid #CFC6BA; border-radius: 8px; background: #fff; color: var(--ink); }
+.fields input[type=url] { min-width: 260px; }
+.rowtools { gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.mini { font: inherit; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 8px; border: 1px solid #CFC6BA; background: #fff; cursor: pointer; color: var(--ink); }
+.mini:hover { border-color: var(--bronze); color: var(--bronze); }
+.mini.danger:hover { border-color: #B3261E; color: #B3261E; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; }
+.toast.show { opacity: 1; }
+
+@media (max-width: 760px) {
+  .map, .plano { display: none; }
+  .row { grid-template-columns: 1fr; gap: 4px; }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos .ms { height: 22px; } .logos .jpm { height: 21px; margin-top: 3.5px; } .logos .sep { height: 22px; }
+}
+@media print { .editbar, .back, .btn, .map, .plano { display: none !important; } body { background: #fff; } }
+</style>
+<link rel="stylesheet" href="assets/glow.css">
+</head>
+<body>
+<div class="editbar" role="region" aria-label="Agenda editor">
+  <span class="status" id="status">Editing. Changes save in this browser as a draft.</span>
+  <button class="ebtn" id="bImport" type="button">Import JSON</button>
+  <button class="ebtn" id="bReset" type="button">Discard draft</button>
+  <button class="ebtn" id="bPreview" type="button">Preview</button>
+  <button class="ebtn primary" id="bExport" type="button">Download agenda.json</button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+</div>
+
+<div class="wrap">
+  <img class="map" src="assets/texas.svg" alt="" aria-hidden="true">
+  <div class="plano" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#B77A45"/></svg><b>PLANO</b></div>
+  <header>
+    <div class="logos">
+      <img class="ms" src="assets/microsoft-logo.png" alt="Microsoft"><span class="sep"></span><img class="jpm" src="assets/jpmorgan-logo.png" alt="J.P. Morgan">
+    </div>
+    <a class="back" href="index.html">← Back to AI Day with Microsoft</a>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer>AI Day with Microsoft · Hosted by Danny Dias, Microsoft</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/schedule.js"></script>
+<script>
+var DEFAULT_AGENDA = /*__DEFAULT__*/null;
+(function () {
+  'use strict';
+  var EDIT = new URLSearchParams(location.search).has('edit');
+  var KEY = 'aiday-jpmc-agenda-draft-v2';
+  var app = document.getElementById('app');
+  var data;
+
+  var ICON = {
+    pulse: '<span class="ico" style="background:#936845"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg></span>',
+    clinic: '<span class="ico" style="background:#EFE6DA"><svg viewBox="0 0 24 24" fill="none" stroke="#936845" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/><path d="M4 3h2M14 3h2"/></svg></span>',
+    door: '<svg viewBox="0 0 24 24" fill="none" stroke="#8A8F95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21"/><path d="M14.5 12.5v.01"/></svg>'
+  };
+  var PRODUCTS = {
+    copilot: { label: 'Copilot · Chat', img: 'assets/m365-copilot.png' },
+    cowork: { label: 'Copilot · Cowork', img: 'assets/m365-copilot.png' },
+    cost: { label: 'Cost Corner', img: '' }
+  };
+
+  // ---------- helpers ----------
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function html(tag, cls, markup) { var e = el(tag, cls); e.innerHTML = markup; return e; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function fmt(t) { if (!t) return ''; var p = t.split(':'); return ((+p[0] % 12) || 12) + ':' + (p[1] || '00'); }
+  function mins(t) { var p = (t || '0:0').split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function hhmm(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+  function okUrl(u) { return /^https:\/\//i.test(u || '') ? u : ''; }
+  function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 1800); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); document.getElementById('status').textContent = 'Draft saved in this browser · ' + new Date().toLocaleTimeString(); } catch (e) {} }
+
+  function text(tag, cls, obj, key, ph) {
+    var e = el(tag, cls, obj[key] || '');
+    if (EDIT) {
+      e.contentEditable = 'true'; e.setAttribute('data-ph', ph || 'Type here');
+      e.addEventListener('input', function () { obj[key] = e.innerText.trim(); save(); });
+      e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); e.blur(); } });
+    }
+    return e;
+  }
+  function input(type, obj, key, label, extra) {
+    var l = el('label', '', label + ' ');
+    var i = el('input'); i.type = type; i.value = obj[key] == null ? '' : obj[key];
+    if (extra) for (var k in extra) i.setAttribute(k, extra[k]);
+    i.addEventListener('change', function () { obj[key] = type === 'number' ? Math.max(5, +i.value || 20) : i.value.trim(); save(); render(); });
+    l.appendChild(i); return l;
+  }
+  function modes(block) {
+    var w = el('div', 'modes');
+    w.appendChild(html('span', 'mode', ICON.door + '<b>In person</b>&nbsp;· Room ' + escapeHtml(block.room || 'TBD')));
+    var z = okUrl(block.zoom);
+    var m = el('span', 'mode');
+    if (z) { var a = el('a'); a.href = z; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = '<img src="assets/zoom.svg" alt="">or join on <b>Zoom</b>'; m.appendChild(a); }
+    else m.innerHTML = '<img src="assets/zoom.svg" alt="">or join on Zoom (link coming soon)';
+    w.appendChild(m);
+    return w;
+  }
+  function recBadge(on) {
+    return on ? '<span class="rec on" title="This session is recorded"><i></i>Recorded</span>'
+              : '<span class="rec off" title="Not recorded: your work stays private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Not recorded</span>';
+  }
+  function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function bookBtn(url, label, open, closedLabel) {
+    var a = el('a', 'btn vw' + (open === false ? ' off' : ''), open === false ? closedLabel : label);
+    if (open !== false && okUrl(url)) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.setAttribute('aria-disabled', 'true');
+    return a;
+  }
+  function blockFields(block) {
+    var f = el('div', 'fields ed');
+    f.appendChild(input('time', block, 'start', 'Start'));
+    f.appendChild(input('time', block, 'end', 'End'));
+    f.appendChild(input('text', block, 'room', 'Room'));
+    f.appendChild(input('url', block, 'zoom', 'Zoom link', { placeholder: 'https://…zoom.us/j/…' }));
+    f.appendChild(input('url', block, 'bookUrl', 'Booking link', { placeholder: 'https://aka.ms/…' }));
+    var rl = el('label', '', 'Recorded '); var cb = el('input'); cb.type = 'checkbox'; cb.checked = !!block.recorded;
+    cb.onchange = function () { block.recorded = cb.checked; save(); render(); }; rl.appendChild(cb); f.appendChild(rl);
+    return f;
+  }
+  function move(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; save(); render(); }
+
+  // ---------- render ----------
+  var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], cd = null;
+  function dateBlock(st) {
+    var S = window.AIDaySchedule, nd = st.date, dt = S.parse(nd);
+    var wrap = el('div', 'dates agdates');
+    var card = html('div', 'nextcard', '<span class="glow" aria-hidden="true"></span><div class="cal" aria-hidden="true"><span class="m">' + MON[dt.getMonth()] + '</span><span class="d">' + dt.getDate() + '</span></div>' +
+      '<div class="ninfo"><span class="lbl"><i class="live" aria-hidden="true"></i>Next visit</span><b class="ndate">' + escapeHtml(dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + '</b><span class="cd" id="cd"></span></div>');
+    wrap.appendChild(card);
+    var rest = st.next.slice(1, 4);
+    if (rest.length) wrap.appendChild(html('div', 'more', '<span class="ml">Then</span>' + rest.map(function (v, i) { return '<span class="chip" style="--i:' + i + '">' + escapeHtml(S.short(v.date)) + '</span>'; }).join('')));
+    var endT = (data.clinic && data.clinic.end) || '17:00';
+    cd = { start: new Date(dt.getTime() + S.mins(data.whiteGloveStart || '09:00') * 60000), end: new Date(dt.getTime() + S.mins(endT) * 60000), label: S.time(endT) + ' ' + S.ampm(endT) };
+    setTimeout(tick, 0);
+    return wrap;
+  }
+  function tbcBlock() {
+    cd = null;
+    var wrap = el('div', 'dates agdates');
+    wrap.appendChild(html('div', 'nextcard', '<span class="glow" aria-hidden="true"></span><div class="cal" aria-hidden="true"><span class="m">DATE</span><span class="d tbc">TBC</span></div>' +
+      '<div class="ninfo"><span class="lbl"><i class="live" aria-hidden="true"></i>Next visit</span><b class="ndate">To be confirmed</b><span class="cd">Check back soon: the date will appear here.</span></div>'));
+    return wrap;
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var e = document.getElementById('cd'); if (!e || !cd) return;
+    var now = new Date(), ms = cd.start - now;
+    if (ms <= 0 && now < cd.end) { e.innerHTML = '<span class="now">Happening now</span> · until ' + cd.label; return; }
+    if (ms <= 0) { e.textContent = ''; return; }
+    var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    e.innerHTML = 'Starts in ' + (d ? '<b>' + d + '</b>d ' : '') + '<b>' + pad2(h) + '</b>h <b>' + pad2(m) + '</b>m <b>' + pad2(s % 60) + '</b>s';
+  }
+  setInterval(tick, 1000);
+  var lastKey = '';
+  function viewKey() {   // what the visitor can see change: dates, closures, content
+    var S = window.AIDaySchedule, st = S.state(data), c = data.clinic || {}, len = Math.max(5, +c.slotMinutes || 20), closed = [];
+    for (var m = S.mins(c.start || '15:00'); m + len <= S.mins(c.end || '17:00'); m += len) closed.push(st.slotClosed(m) ? 1 : 0);
+    return JSON.stringify([st.date, st.next.map(function (v) { return v.date; }), st.pulseClosed, st.clinicClosed, st.stale, closed, data, booked]);
+  }
+  function render() {
+    app.textContent = '';
+    app.appendChild(el('h1', '', 'This week’s agenda'));
+    var S = window.AIDaySchedule;
+    var st = S.state(data), next = st.next, nd = st.date;
+    if (!EDIT) app.appendChild(nd ? dateBlock(st) : tbcBlock());
+    var meta = el('div', 'meta');
+    if (EDIT || !nd) { var dl = el('b', '', nd ? S.long(nd) : 'Next visit: to be confirmed'); dl.style.color = 'var(--ink)'; meta.appendChild(dl); meta.appendChild(document.createTextNode(' · ')); }
+    meta.appendChild(text('span', '', data, 'location', 'Location'));
+    meta.appendChild(document.createTextNode(' · Central Time'));
+    app.appendChild(meta);
+    if (EDIT && next.length > 1) app.appendChild(el('div', 'updated', 'Following visits: ' + next.slice(1).map(function (v) { return S.short(v.date); }).join(' · ')));
+    if (data.updated && !EDIT) app.appendChild(el('div', 'updated', 'Updated ' + data.updated));
+    if (!EDIT && (st.stale || st.noDates)) app.appendChild(html('div', 'notice', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>' + (st.noDates ? 'The next visit date is to be confirmed. Session times below stay the same.' : 'Updated information for the upcoming session is coming soon.')));
+    if (EDIT) { var dn = el('div', 'fields ed'); dn.innerHTML = 'Dates and agenda are now edited in the Admin portal: <a href="admin.html" style="color:#936845;margin-left:6px">Open Admin →</a>'; app.appendChild(dn); }
+    if (EDIT) {
+      var g = el('div', 'fields ed');
+      g.appendChild(input('text', data, 'updated', '“Updated” note', { placeholder: 'e.g. Dec 12' }));
+      app.appendChild(g);
+    }
+
+    // Copilot Pulse
+    var p = data.pulse;
+    var ps = el('section'); ps.id = 'pulse';
+    ps.appendChild(html('div', 'sh', ICON.pulse + 'Copilot Pulse · ' + (nd ? '<span class="' + (EDIT ? '' : 'shine') + '">' + escapeHtml(S.short(nd)) + '</span> · ' : 'Date TBC · ') + fmt(p.start) + ' – ' + fmt(p.end) + ' ' + S.ampm(p.end) + ' ' + recBadge(p.recorded !== false)));
+    ps.appendChild(modes(p));
+    if (EDIT) ps.appendChild(blockFields(p));
+    var list = el('div', 'list');
+    if (!EDIT && st.stale) { list.appendChild(html('div', 'row', '<div class="t">' + fmt(p.start) + ' – ' + fmt(p.end) + '</div><div><div class="h">Topics for this session are coming soon</div><div class="d">Check back closer to the date.</div></div>')); }
+    else p.rows.forEach(function (r, i) {
+      var row = el('div', 'row' + (r.product === 'cost' ? ' cost' : ''));
+      row.appendChild(el('div', 't', fmt(r.start) + (r.end ? ' – ' + fmt(r.end) : '')));
+      var c = el('div');
+      c.appendChild(text('div', 'h', r, 'title', 'Topic'));
+      if (r.desc || EDIT) c.appendChild(text('div', 'd', r, 'desc', 'One line on why it matters (optional)'));
+      var prod = PRODUCTS[r.product];
+      if (prod) c.appendChild(html('span', 'tagc', (prod.img ? '<img src="' + prod.img + '" alt="">' : '<span class="ci"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>') + prod.label));
+      if (EDIT) {
+        var tl = el('div', 'rowtools ed');
+        var s1 = el('input'); s1.type = 'time'; s1.value = r.start || ''; s1.onchange = function () { r.start = s1.value; save(); render(); };
+        var s2 = el('input'); s2.type = 'time'; s2.value = r.end || ''; s2.onchange = function () { r.end = s2.value; save(); render(); };
+        var sel = el('select'); [['', 'No product tag'], ['copilot', 'Copilot · Chat'], ['cowork', 'Copilot · Cowork'], ['cost', 'Cost Corner']].forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; if ((r.product || '') === o[0]) op.selected = true; sel.appendChild(op); });
+        sel.onchange = function () { r.product = sel.value; save(); render(); };
+        tl.appendChild(s1); tl.appendChild(el('span', '', '–')); tl.appendChild(s2); tl.appendChild(sel);
+        [['↑', function () { move(p.rows, i, -1); }], ['↓', function () { move(p.rows, i, 1); }],
+         ['Add below', function () { p.rows.splice(i + 1, 0, { start: r.end || '', end: '', title: '', desc: '', product: '' }); save(); render(); }],
+         ['Delete', function () { if (confirm('Delete this row?')) { p.rows.splice(i, 1); save(); render(); } }, 'danger']].forEach(function (b) {
+          var x = el('button', 'mini' + (b[2] ? ' ' + b[2] : ''), b[0]); x.type = 'button'; x.onclick = b[1]; tl.appendChild(x);
+        });
+        c.appendChild(tl);
+      }
+      row.appendChild(c); list.appendChild(row);
+    });
+    ps.appendChild(list);
+    if (EDIT) { var add = el('div', 'rowtools ed'); var ab = el('button', 'mini', '+ Add a row'); ab.type = 'button'; ab.onclick = function () { p.rows.push({ start: '', end: '', title: '', desc: '', product: '' }); save(); render(); }; add.appendChild(ab); ps.appendChild(add); }
+    ps.appendChild(bookBtn(p.bookUrl, 'Reserve a seat', EDIT || !st.pulseClosed, st.noDates ? 'Opens once the date is set' : 'Booking closed'));
+    var past = el('a', 'pastl vw', 'Missed one? Watch past Pulse sessions →'); past.href = 'library.html#pulse'; ps.appendChild(past);
+    app.appendChild(ps);
+
+    // Copilot Clinic (20-minute slots)
+    var c = data.clinic;
+    var len = Math.max(5, +c.slotMinutes || 20);
+    var cs = el('section'); cs.id = 'clinic';
+    cs.appendChild(html('div', 'sh', ICON.clinic + 'Copilot Clinic · ' + (nd ? '<span class="' + (EDIT ? '' : 'shine') + '">' + escapeHtml(S.short(nd)) + '</span> · ' : 'Date TBC · ') + fmt(c.start) + ' – ' + fmt(c.end) + ' ' + S.ampm(c.end) + ' · ' + len + '-minute slots ' + recBadge(c.recorded === true)));
+    cs.appendChild(modes(c));
+    if (EDIT) { var cf = blockFields(c); cf.insertBefore(input('number', c, 'slotMinutes', 'Slot length (min)', { min: 5, step: 5 }), cf.children[2]); cs.appendChild(cf); }
+    cs.appendChild(text('div', 'note', c, 'note', 'Short note for visitors'));
+    var grid = el('div', 'slots'), openIdx = 0, takenN = 0;
+    for (var m = mins(c.start); m + len <= mins(c.end); m += len) {
+      var s = el(EDIT ? 'div' : 'a', 'slot');
+      var when = fmt(hhmm(m)) + ' – ' + fmt(hhmm(m + len)) + ' ' + S.ampm(hhmm(m + len));
+      var passed = !EDIT && st.slotClosed(m);
+      var taken = !EDIT && nd && !passed && booked[nd + 'T' + hhmm(m)];
+      if (taken) { s = el('div', 'slot past taken'); s.appendChild(el('span', 'sd', S.short(nd))); s.appendChild(el('b', '', when)); s.appendChild(el('span', '', 'Taken')); grid.appendChild(s); takenN++; continue; }
+      if (passed) { s = el('div', 'slot past'); s.appendChild(el('span', 'sd', nd ? S.short(nd) : 'Date TBC')); s.appendChild(el('b', '', when)); s.appendChild(el('span', '', nd ? 'Passed' : 'Opens once the date is set')); grid.appendChild(s); continue; }
+      if (!EDIT) { s.href = okUrl(c.bookUrl) || '#'; s.target = '_blank'; s.rel = 'noopener'; s.setAttribute('aria-label', 'Book ' + (nd ? S.long(nd) + ', ' : '') + when + ' Central Time'); }
+      var sd = el('span', 'sd' + (EDIT || !nd ? '' : ' shine'), nd ? S.short(nd) : 'Date TBC'); s.style.setProperty('--i', openIdx); s.appendChild(sd);
+      s.appendChild(el('b', '', when));
+      s.appendChild(el('span', '', 'Book this time'));
+      if (!EDIT && nd && openIdx === 0) { s.classList.add('nextopen', 'ring'); s.appendChild(el('span', 'tag', 'Next open')); }
+      openIdx++;
+      grid.appendChild(s);
+    }
+    cs.appendChild(grid);
+    var full = !EDIT && nd && !st.clinicClosed && openIdx === 0;
+    cs.appendChild(bookBtn(c.bookUrl, 'Book a slot', EDIT || (!st.clinicClosed && !full), st.noDates ? 'Opens once the date is set' : full ? 'Fully booked' : 'All slots have passed'));
+    app.appendChild(cs);
+  }
+
+  // ---------- editor bar ----------
+  function setupEditor() {
+    document.body.classList.add('editing');
+    document.getElementById('bExport').onclick = function () {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }));
+      a.download = 'agenda.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      toast('Downloaded. Upload it to your GitHub repo to publish.');
+    };
+    document.getElementById('bReset').onclick = function () { if (confirm('Discard your draft and go back to the published agenda?')) { try { localStorage.removeItem(KEY); } catch (e) {} load(true); } };
+    document.getElementById('bPreview').onclick = function () { window.open(location.pathname, '_blank'); };
+    var fi = document.getElementById('fileIn');
+    document.getElementById('bImport').onclick = function () { fi.click(); };
+    fi.onchange = function () {
+      var f = fi.files[0]; if (!f) return; var rd = new FileReader();
+      rd.onload = function () { try { var j = JSON.parse(rd.result); if (!j.pulse || !j.clinic) throw 0; data = j; save(); render(); toast('Imported'); } catch (e) { toast('That file is not an agenda.json'); } };
+      rd.readAsText(f); fi.value = '';
+    };
+  }
+
+  function normalize(d) {
+    d = d || clone(DEFAULT_AGENDA);
+    if (!d.pulse || !d.clinic) d = clone(DEFAULT_AGENDA);   // older agenda.json format
+    d.pulse.rows = d.pulse.rows || [];
+    d.changes = d.changes || []; if (d.repeatWeeks == null) d.repeatWeeks = 2;
+    return d;
+  }
+  var booked = {};
+  function loadBooked() {
+    return fetch('booked.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { taken: [] }; })
+      .then(function (j) { var b = {}; (j.taken || []).forEach(function (t) { b[t] = 1; }); booked = b; }).catch(function () {});
+  }
+  function load(ignoreDraft) {
+    var draft = null;
+    if (EDIT && !ignoreDraft) { try { draft = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+    if (draft) { data = normalize(draft); render(); document.getElementById('status').textContent = 'Editing your saved draft (not published yet).'; return; }
+    fetch('agenda.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { data = normalize(j); return EDIT ? null : loadBooked(); }).then(function () { render(); })
+      .catch(function () { data = normalize(null); render(); });
+  }
+  if (EDIT) setupEditor();
+  load(false);
+  if (!EDIT) setInterval(loadBooked, 60000);
+  setTimeout(function () { if (!EDIT && data) lastKey = viewKey(); }, 1500);
+  if (!EDIT) setInterval(function () { if (data) { var k = viewKey(); if (k !== lastKey) { lastKey = k; render(); } } }, 30000);   // real-time: close bookings as the day goes on
+})();
+</script>
+</body>
+</html>

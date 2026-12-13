@@ -1,0 +1,10 @@
+{
+  "updated": "",
+  "items": [
+    { "type": "pulse", "date": "2026-12-04", "title": "Copilot Pulse: [TOPIC]", "desc": "[One line on what was shown]", "products": ["copilot", "cowork", "cost"], "url": "", "extra": "90 min" },
+    { "type": "pulse", "date": "2026-11-20", "title": "Copilot Pulse: [TOPIC]", "desc": "[One line on what was shown]", "products": ["copilot", "cost"], "url": "", "extra": "90 min" },
+    { "type": "howto", "date": "", "title": "How to: [GUIDE TITLE]", "desc": "[What it helps you do in one line]", "products": ["copilot"], "url": "", "extra": "5 min read" },
+    { "type": "howto", "date": "", "title": "How to: [GUIDE TITLE]", "desc": "[What it helps you do in one line]", "products": ["cowork"], "url": "", "extra": "5 min read" },
+    { "type": "resource", "date": "", "title": "[RESOURCE NAME]", "desc": "[Why it is useful]", "products": ["cost"], "url": "", "extra": "" }
+  ]
+}
