@@ -1,0 +1,39 @@
+name: Sync Clinic bookings
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"     # every 15 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch: {}         # adds a "Run workflow" button for testing
+  push:
+    paths: [agenda.json]        # re-sync right after you publish new dates
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-booked
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install icalendar recurring-ical-events
+      - name: Read calendar and update booked.json
+        env:
+          CAL_ICS_URL: ${{ secrets.CAL_ICS_URL }}
+          TIMEZONE: America/Chicago
+          MAX_BLOCK_MINUTES: "90"
+        run: python scripts/sync_booked.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- booked.json; then echo "Nothing to commit"; exit 0; fi
+          git config user.name "ai-day-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add booked.json
+          git commit -m "Sync taken Clinic slots"
+          git push
