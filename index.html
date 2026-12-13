@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Day with Microsoft · JPMorgan Chase Plano</title>
-<meta name="description" content="AI Day with Microsoft at the JPMorgan Chase Plano office: White Glove Sessions, Copilot Pulse and Copilot Clinic.">
+<title>AI Days with Microsoft · JPMorgan Chase Plano</title>
+<meta name="description" content="AI Days with Microsoft at the JPMorgan Chase Plano office: White Glove Sessions, Copilot Pulse and Copilot Clinic.">
 <style>
 @font-face { font-family: 'Selawik'; src: url(assets/Selawik-Regular.ttf); font-weight: 400; }
 @font-face { font-family: 'Selawik'; src: url(assets/Selawik-Bold.ttf); font-weight: 600 800; }
 :root { --ink:#31373D; --bronze:#936845; --sand:#D2B79C; --soft:#5A5F66; --mute:#8A8F95; --line:#E6DED3; --bg:#F7F6F3; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { font-family: 'Segoe UI', 'Selawik', system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.45; }
+body { font-family: 'Selawik', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.45; }
 a { color: inherit; text-decoration: none; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
@@ -22,6 +22,8 @@ header { display: flex; align-items: center; gap: 18px; padding: 30px 0; flex-wr
 .logos .jpm { height: 29px; margin-top: 5px; display: block; }
 .libl { margin-left: auto; font-size: 15px; font-weight: 700; color: var(--bronze); border: 1.5px solid #CDBBA7; border-radius: 999px; padding: 6px 14px; }
 .libl:hover { border-color: var(--bronze); }
+.ask { font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; background: #fff; cursor: pointer; color: var(--bronze); }
+.ask svg { width: 18px; height: 18px; }
 .next { font-size: 16px; font-weight: 600; color: var(--soft); }
 
 .hero { position: relative; padding: 56px 0 44px; }
@@ -79,6 +81,10 @@ body.editing .dateed { display: block; }
 .btn.line { border: 1.5px solid #CDBBA7; }
 .btn.line:hover { border-color: var(--bronze); }
 .link { font-size: 15px; font-weight: 700; color: var(--bronze); }
+.ilink { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px 8px 8px; border-radius: 12px; background: #FBF5EE; border: 1px solid #EBDCCB; text-decoration: none; transition: background .2s, transform .2s; }
+.ilink svg { width: 30px; height: 30px; padding: 6px; border-radius: 9px; background: #fff; color: var(--bronze); box-shadow: 0 1px 3px rgba(147,104,69,.18); flex: none; }
+.ilink i { font-style: normal; transition: transform .2s; }
+.ilink:hover { background: #F6EADC; } .ilink:hover i { transform: translateX(3px); }
 .link:hover { text-decoration: underline; }
 .rec { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px 4px 8px; border-radius: 999px; vertical-align: middle; }
 .rec.on { background: #FCEBEA; color: #B3261E; }
@@ -93,12 +99,12 @@ body.editing .dateed { display: block; }
 .panel .k { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--mute); text-transform: uppercase; }
 .panel .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
 .panel .push { margin-left: auto; flex: none; }
-.host .ph { position: relative; width: 68px; height: 68px; flex: none; border-radius: 50%; padding: 3px; isolation: isolate; }
-.host .ph::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1; background: conic-gradient(from var(--ang), #936845, #F0D3B0, #31373D, #D2B79C, #936845); animation: spin 5s linear infinite; }
-.host .ph::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; z-index: -2; background: radial-gradient(closest-side, rgba(183,122,69,.35), transparent); animation: breathe 3.2s ease-in-out infinite; }
-.host .ph img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 3px solid #fff; }
-.host .ph i { position: absolute; right: 1px; bottom: 3px; width: 14px; height: 14px; border-radius: 50%; background: #2E9E5B; border: 2.5px solid #fff; }
-@media (prefers-reduced-motion: reduce) { .host .ph::before, .host .ph::after { animation: none; } }
+.hostcard .ph { position: relative; width: 68px; height: 68px; flex: none; border-radius: 50%; padding: 3px; isolation: isolate; }
+.hostcard .ph::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1; background: conic-gradient(from var(--ang), #936845, #F0D3B0, #31373D, #D2B79C, #936845); animation: spin 5s linear infinite; }
+.hostcard .ph::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; z-index: -2; background: radial-gradient(closest-side, rgba(183,122,69,.35), transparent); animation: breathe 3.2s ease-in-out infinite; }
+.hostcard .ph img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 3px solid #fff; }
+.hostcard .ph i { position: absolute; right: 1px; bottom: 3px; width: 14px; height: 14px; border-radius: 50%; background: #2E9E5B; border: 2.5px solid #fff; }
+@media (prefers-reduced-motion: reduce) { .hostcard .ph::before, .hostcard .ph::after { animation: none; } }
 .host .n { font-size: 18px; font-weight: 700; } .host .r { font-size: 14px; color: var(--soft); }
 .host .hms { display: block; height: 19px; width: auto; margin-top: 6px; }
 footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
@@ -120,8 +126,14 @@ footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
 
 /* ---- event name ---- */
 .brand { position: relative; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 8px 18px 8px 10px; background: #fff; border-radius: 999px; box-shadow: 0 4px 18px rgba(147,104,69,.14); animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
-.brand .spark { width: 40px; height: 40px; border-radius: 50%; background: #F3EBE1; display: flex; align-items: center; justify-content: center; }
-.brand .spark svg { width: 22px; height: 22px; animation: twinkle 3s ease-in-out infinite; }
+.mstile { position: relative; width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; isolation: isolate; flex: none; }
+.mstile::before { content: ""; position: absolute; inset: 0; border-radius: 13px; z-index: -1; background: conic-gradient(from var(--ang), #936845, #F0D3B0, #31373D, #D2B79C, #936845); animation: spin 5s linear infinite; }
+.mstile::after { content: ""; position: absolute; inset: 2.5px; border-radius: 11px; z-index: -1; background: #fff; box-shadow: 0 0 0 0 rgba(183,122,69,.0); }
+.mstile .mslogo { width: 22px; height: 22px; filter: drop-shadow(0 0 0 rgba(183,122,69,0)); animation: msglow 3.2s ease-in-out infinite; }
+.brand::before { content: ""; position: absolute; left: 4px; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: radial-gradient(closest-side, rgba(183,122,69,.45), transparent); filter: blur(4px); animation: breathe 3.2s ease-in-out infinite; z-index: 0; pointer-events: none; }
+.brand > * { position: relative; z-index: 1; }
+@keyframes msglow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(183,122,69,0)); } 50% { filter: drop-shadow(0 0 5px rgba(183,122,69,.65)); } }
+@media (prefers-reduced-motion: reduce) { .mstile::before, .mstile .mslogo, .brand::before { animation: none; } }
 .brand .bn { font-size: 30px; font-weight: 800; letter-spacing: -.6px; color: var(--ink); }
 .brand .bw { font-size: 30px; font-weight: 400; letter-spacing: -.4px; color: var(--bronze); }
 @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(12deg); } }
@@ -135,6 +147,82 @@ footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
 .wgl li::before { content: ""; position: absolute; left: 0; top: 2px; width: 17px; height: 17px; border-radius: 50%; background: #F3EBE1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23936845' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 11px no-repeat; }
 .s.wg .act { margin-top: auto; padding-top: 18px; }
 .inv { font-size: 14px; font-weight: 700; color: var(--mute); }
+.wgm { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; font-size: 14px; color: var(--soft); }
+.wgm .ri { display: inline-flex; align-items: center; gap: 6px; }
+.wgm svg { width: 16px; height: 16px; color: var(--bronze); }
+.wgm .zi { width: 16px; height: 16px; }
+.wgm .soft { color: var(--mute); }
+
+/* ---- host + where ---- */
+.hostcard { margin-top: 20px; display: flex; align-items: flex-start; gap: 22px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px; }
+.hostcard .ph { width: 96px; height: 96px; }
+.hostcard .ph i { width: 17px; height: 17px; right: 4px; bottom: 6px; }
+.hb { flex: 1; min-width: 0; }
+.hb .k, .wherecard .k { font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--bronze); }
+.hb .n { font-size: 24px; font-weight: 800; letter-spacing: -.5px; margin-top: 2px; }
+.hb .r { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 15px; color: var(--soft); margin-top: 2px; }
+.hb .r .hms { height: 18px; margin: 0; }
+.hb p { margin: 12px 0 0; font-size: 15px; color: var(--soft); max-width: 680px; }
+.langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.langs .ll { font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--bronze); margin-right: 4px; }
+.langs span { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; background: #F7F6F3; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 6px; }
+.langs svg { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.wherecard { margin-top: 16px; display: flex; align-items: center; gap: 18px; border-radius: 22px; padding: 20px 24px; background: linear-gradient(120deg, #FBF5EE 0%, #F3E6D6 100%); border: 1px solid #EBDCCB; }
+.wherecard .pin { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #B88355, #936845); display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 6px 16px rgba(147,104,69,.3); }
+.wherecard .pin svg { width: 24px; height: 24px; }
+.wherecard .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
+.tagbest { display: inline-block; margin-left: 8px; vertical-align: 1px; font-size: 10.5px; letter-spacing: 1.2px; color: #fff; background: linear-gradient(90deg, #B88355, #936845); border-radius: 999px; padding: 2px 9px; }
+.best { font-size: 15px; color: var(--ink); margin-top: 6px; }
+.best b { color: var(--bronze); }
+.wz { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--soft); margin-top: 4px; }
+.wz img { width: 16px; height: 16px; }
+.wherecard .push, .hostcard .push { margin-left: auto; flex: none; }
+@media (max-width: 640px) { .hostcard { flex-direction: column; } .hostcard .push { margin-left: 0; } .wherecard { flex-wrap: wrap; } }
+
+
+/* ---- Ask Danny form ---- */
+.askm { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(38,43,48,.45); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.askm.open { opacity: 1; pointer-events: auto; }
+.askd { position: relative; width: 100%; max-width: 520px; max-height: calc(100vh - 36px); overflow: auto; background: #fff; border-radius: 24px; padding: 28px 28px 24px; box-shadow: 0 30px 80px rgba(0,0,0,.25); transform: translateY(16px) scale(.98); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.askm.open .askd { transform: none; }
+.askd .x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #F3EFE9; cursor: pointer; font-size: 18px; color: var(--soft); }
+.askhead { display: flex; align-items: center; gap: 14px; }
+.askicon { position: relative; width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; isolation: isolate; flex: none; }
+.askicon::before { content: ""; position: absolute; inset: 0; border-radius: 16px; z-index: -1; background: conic-gradient(from var(--ang), #936845, #F0D3B0, #31373D, #D2B79C, #936845); animation: spin 5s linear infinite; }
+.askicon::after { content: ""; position: absolute; inset: 2.5px; border-radius: 14px; z-index: -1; background: #FBF5EE; }
+.askicon svg { width: 26px; height: 26px; color: var(--bronze); }
+.askd h3 { margin: 0; font-size: 22px; letter-spacing: -.4px; }
+.askd .sub { margin: 2px 0 0; font-size: 14px; color: var(--soft); }
+.askf { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+.askf .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.askf label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: var(--soft); }
+.askf input, .askf textarea { font: inherit; font-size: 15px; color: var(--ink); border: 1.5px solid #E2D6C7; border-radius: 12px; padding: 10px 12px; background: #FDFCFA; }
+.askf input:focus, .askf textarea:focus { outline: none; border-color: var(--bronze); box-shadow: 0 0 0 3px rgba(147,104,69,.15); background: #fff; }
+.askf textarea { min-height: 110px; resize: vertical; }
+.askf select { font: inherit; font-size: 15px; color: var(--ink); border: 1.5px solid #E2D6C7; border-radius: 12px; padding: 10px 12px; background: #FDFCFA; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23936845' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 38px; }
+.askf select:focus { outline: none; border-color: var(--bronze); box-shadow: 0 0 0 3px rgba(147,104,69,.15); }
+.req { font-style: normal; color: #B3261E; font-weight: 800; }
+.askf .bad { border-color: #D9534F !important; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.topics label { flex-direction: row; }
+.topics input { position: absolute; opacity: 0; pointer-events: none; }
+.topics span { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--soft); border: 1.5px solid #E2D6C7; border-radius: 999px; padding: 7px 13px; cursor: pointer; transition: all .15s; }
+.topics input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.topics input:focus-visible + span { box-shadow: 0 0 0 3px rgba(147,104,69,.3); }
+.hp { position: absolute; left: -9999px; }
+.askf .send { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 22px; background: var(--ink); color: #fff; cursor: pointer; }
+.askf .send:disabled { opacity: .6; cursor: wait; }
+.askf .send svg { width: 17px; height: 17px; }
+.askerr { font-size: 14px; color: #B3261E; }
+.priv { font-size: 12.5px; color: var(--mute); }
+.askok { text-align: center; padding: 18px 6px 6px; }
+.askok .ok { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: #E8F3EC; display: flex; align-items: center; justify-content: center; animation: pop .5s cubic-bezier(.2,1.6,.4,1) both; }
+.askok .ok svg { width: 36px; height: 36px; stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .5s .25s ease-out forwards; }
+.askok h3 { margin: 0 0 4px; }
+.askok p { margin: 0; color: var(--soft); }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (max-width: 520px) { .askf .two { grid-template-columns: 1fr; } .askd { padding: 24px 20px 20px; } }
 
 /* ---- library band ---- */
 .lib { margin-top: 28px; background: #31373D; color: #fff; border-radius: 24px; padding: 28px 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 26px; align-items: center; position: relative; overflow: hidden; }
@@ -165,14 +253,14 @@ footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
       <span class="sep"></span>
       <img class="jpm" src="assets/jpmorgan-logo.png" alt="J.P. Morgan">
     </div>
-    <a class="libl" href="library.html">Library</a>
+    <button class="libl ask" id="askOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.3l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor" stroke="none"/></svg>Ask Danny</button>
     <span class="next">Next visit · <span id="nextDate">to be confirmed</span> · JPMorgan Chase, Plano</span>
   </header>
 
   <section class="hero">
     <img class="map" src="assets/texas.svg" alt="" aria-hidden="true">
     <div class="plano" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#B77A45"/></svg><b>PLANO</b></div>
-    <div class="brand"><span class="spark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z" fill="#936845"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="#D2B79C"/></svg></span><span class="bn">AI Day</span><span class="bw">with Microsoft</span></div>
+    <div class="brand"><span class="mstile" role="img" aria-label="Microsoft"><svg class="mslogo" viewBox="0 0 21 21" aria-hidden="true"><rect x="0" y="0" width="10" height="10" fill="#1E1B1C"/><rect x="11" y="0" width="10" height="10" fill="#1E1B1C"/><rect x="0" y="11" width="10" height="10" fill="#1E1B1C"/><rect x="11" y="11" width="10" height="10" fill="#1E1B1C"/></svg></span><span class="bn">AI Days</span><span class="bw">with Microsoft</span></div>
     <h1>Bring your work.<br><span>Leave with AI.</span></h1>
     <p>A day with Microsoft at the JPMorgan Plano office. Pick the session that fits you.</p>
     <div class="dates" id="dates" hidden>
@@ -195,12 +283,13 @@ footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
       <div class="ico i1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#D2B79C" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div>
       <div class="tr"><div class="t">9:00 AM – 12:00 PM</div><span class="rec off" title="Not recorded: your conversation stays private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Not recorded</span></div>
       <h2>White Glove Session</h2>
-      <p>A private 60-minute 1:1 for Managing Directors and executives.</p>
+      <p>A private 1:1 for Managing Directors and executives.</p>
       <ul class="wgl">
-        <li><b>Personalized Engagement:</b> Address executive priorities and business needs.</li>
-        <li><b>Accelerated Adoption:</b> Showcase high-value Copilot and Cowork use cases.</li>
-        <li><b>Strategic Relationships:</b> Build trust and expand AI opportunities.</li>
+        <li><b>Personalized engagement</b></li>
+        <li><b>Accelerated adoption</b></li>
+        <li><b>Strategic relationships</b></li>
       </ul>
+      <div class="room wgm"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5l7-2 7 2v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg><b>In person</b></span><span class="ri soft"><img class="zi" src="assets/zoom.svg" alt="">Virtual on request</span></div>
       <div class="act"><span class="inv">By invitation · arranged with your EA</span></div>
     </article>
 
@@ -212,7 +301,7 @@ footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
       <div class="room" id="pulseRoom"></div>
       <div class="act">
         <a class="btn fill" id="pulseBook" href="https://aka.ms/Copilot-Clinics-JPMC" target="_blank" rel="noopener">Reserve a seat</a>
-        <a class="link" href="agenda.html">Review the agenda for this week →</a>
+        <a class="link ilink" href="agenda.html#pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg><span>See the Pulse agenda</span><i>→</i></a>
       </div>
     </article>
 
@@ -224,7 +313,7 @@ footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
       <div class="room" id="clinicRoom"></div>
       <div class="act">
         <a class="btn fill" id="clinicBook" href="https://aka.ms/Copilot-Clinics-JPMC" target="_blank" rel="noopener">Book a slot</a>
-        <a class="link" id="clinicLeft" href="agenda.html#clinic">See the open times →</a>
+        <a class="link ilink" href="agenda.html#clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="clinicLeft">See the open times</span><i>→</i></a>
       </div>
     </article>
   </main>
@@ -243,21 +332,68 @@ footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
     </div>
   </section>
 
-  <section class="bottom">
-    <div class="panel">
-      <div><div class="k">Where</div><div class="v">8181 Communications Pkwy, Plano, TX 75024</div></div>
-      <a class="btn line push" target="_blank" rel="noopener" href="https://www.bing.com/maps?q=JPMorgan+Chase+%26+Co.&amp;ss=ypid.YN948989C5C7B63F84&amp;name=JPMorgan+Chase+%26+Co.&amp;cp=33.086997985839844%7e-96.82804107666016&amp;ppois=33.086997985839844_-96.82804107666016_JPMorgan+Chase+%26+Co.">Map</a>
+  <section class="hostcard">
+    <span class="ph"><img src="assets/danny.jpg" alt="Danny Dias"><i title="On site on visit days"></i></span>
+    <div class="hb">
+      <div class="k">Your host</div>
+      <div class="n">Danny Dias</div>
+      <div class="r">Principal AI Solutions Engineer <img class="hms" src="assets/microsoft-logo.png" alt="Microsoft"></div>
+      <p>Helps some of the world’s largest banks turn Microsoft AI into real business results, from everyday productivity to agents and new ways of working. Creator of Copilot TechDays and the Copilot Work Engine events, running in Dallas and across the country, and a frequent public speaker. Deep Solution Engineering knowledge across Microsoft AI: Copilot, Cowork, Code, Autopilot, Runtime Managed Host, Copilot Studio and Agent 365.</p>
+      <div class="langs" aria-label="Languages Danny speaks"><b class="ll">Speaks</b><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="1.54" width="30" height="1.54"/><rect y="4.62" width="30" height="1.54"/><rect y="7.69" width="30" height="1.54"/><rect y="10.77" width="30" height="1.54"/><rect y="13.85" width="30" height="1.54"/><rect y="16.92" width="30" height="1.54"/></g><rect width="13" height="10.77" fill="#3C3B6E"/></svg>English</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>Español</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#DA291C"/><rect width="12" height="20" fill="#046A38"/><circle cx="12" cy="10" r="4" fill="#FFE900" stroke="#DA291C" stroke-width=".8"/><path d="M10.4 8.3h3.2v2.6a1.6 1.6 0 0 1-3.2 0z" fill="#fff" stroke="#DA291C" stroke-width=".6"/></svg>Português</span></div>
     </div>
-    <div class="panel host">
-      <span class="ph"><img src="assets/danny.jpg" alt="Danny Dias"><i title="On site on visit days"></i></span>
-      <div><div class="n">Danny Dias</div><div class="r">Principal AI Solutions Engineer</div><img class="hms" src="assets/microsoft-logo.png" alt="Microsoft"></div>
-      <a class="btn line push" href="https://www.linkedin.com/in/danny-dias-7a128512/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
+    <a class="btn line push" href="https://www.linkedin.com/in/danny-dias-7a128512/" target="_blank" rel="noopener">LinkedIn</a>
   </section>
 
-  <footer>AI Day with Microsoft</footer>
+  <section class="wherecard">
+    <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+    <div><div class="k">Where <span class="tagbest">Best in person</span></div><div class="v">8181 Communications Pkwy, Plano, TX 75024</div><div class="best"><b>Join in person:</b> Danny is on site, and it’s the best experience by far.</div><div class="wz"><img src="assets/zoom.svg" alt="">Can’t make it? Pulse and Clinic also run on Zoom.</div></div>
+    <a class="btn line push" target="_blank" rel="noopener" href="https://www.bing.com/maps?q=JPMorgan+Chase+%26+Co.&amp;ss=ypid.YN948989C5C7B63F84&amp;name=JPMorgan+Chase+%26+Co.&amp;cp=33.086997985839844%7e-96.82804107666016&amp;ppois=33.086997985839844_-96.82804107666016_JPMorgan+Chase+%26+Co.">Map</a>
+  </section>
+
+  <footer>AI Days with Microsoft</footer>
 </div>
 
+
+<div class="askm" id="askM" aria-hidden="true">
+  <div class="askd" role="dialog" aria-modal="true" aria-labelledby="askT">
+    <button class="x" type="button" id="askX" aria-label="Close">×</button>
+    <div id="askBody">
+      <div class="askhead">
+        <span class="askicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.3l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor" stroke="none"/></svg></span>
+        <div><h3 id="askT">Ask Danny</h3><p class="sub">Questions, ideas or requests go straight to Danny @ Microsoft.</p></div>
+      </div>
+      <form class="askf" id="askF" novalidate>
+        <div class="two">
+          <label><span>Your name <em class="req" aria-hidden="true">*</em></span><input name="name" autocomplete="name" required aria-required="true" maxlength="80"></label>
+          <label><span>Work email <em class="req" aria-hidden="true">*</em></span><input name="email" type="email" autocomplete="email" required aria-required="true" maxlength="120"></label>
+        </div>
+        <label><span>Line of business <em class="req" aria-hidden="true">*</em></span>
+          <select name="lob" required aria-required="true">
+            <option value="" selected disabled>Choose your line of business</option>
+            <option value="AWM">AWM · Asset &amp; Wealth Management</option>
+            <option value="CCB">CCB · Consumer &amp; Community Banking</option>
+            <option value="CIB">CIB · Commercial &amp; Investment Banking</option>
+            <option value="GT">GT · Global Technology</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label id="lobOtherWrap" hidden><span>Which team? <em class="req" aria-hidden="true">*</em></span><input name="lobOther" maxlength="80" placeholder="Tell us your team"></label>
+        <div><div style="font-size:13px;font-weight:700;color:var(--soft);margin-bottom:6px">What’s this about?</div>
+          <div class="topics">
+            <label><input type="radio" name="topic" value="Question" checked><span>Question</span></label>
+            <label><input type="radio" name="topic" value="Use case idea"><span>Use case idea</span></label>
+            <label><input type="radio" name="topic" value="Request a session"><span>Request a session</span></label>
+            <label><input type="radio" name="topic" value="Other"><span>Other</span></label>
+          </div></div>
+        <label><span>Your message <em class="req" aria-hidden="true">*</em></span><textarea name="message" required maxlength="4000" placeholder="What are you trying to get done?"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="askerr" id="askErr" hidden></div>
+        <button class="send" type="submit" id="askSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send to Danny</button>
+        <div class="priv"><em class="req">*</em> Required. Your message goes to Danny @ Microsoft only. Please don’t include client or confidential data.</div>
+      </form>
+    </div>
+  </div>
+</div>
 <script src="assets/schedule.js"></script>
 <script>
 /* Dates, rooms, Zoom links and times come from agenda.json, so you edit them in one place (agenda.html?edit). */
@@ -305,7 +441,7 @@ footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
     }
     var full = !!nd && !st.clinicClosed && left === 0;
     setBtn('clinicBook', !st.clinicClosed && !full, c.bookUrl, 'Book a slot', st.noDates ? 'Opens once the date is set' : full ? 'Fully booked' : 'All slots have passed');
-    document.getElementById('clinicLeft').textContent = (nd && !st.clinicClosed && !full) ? left + ' of ' + total + ' slots open · See times →' : 'See the open times →';
+    document.getElementById('clinicLeft').textContent = (nd && !st.clinicClosed && !full) ? left + ' of ' + total + ' slots open · See times' : 'See the open times';
     document.getElementById('pulseRec').innerHTML = recBadge(p.recorded !== false);
     document.getElementById('clinicRec').innerHTML = recBadge(c.recorded === true);
     room(document.getElementById('pulseRoom'), p.room, p.zoom);
@@ -354,6 +490,39 @@ footer { padding: 40px 0 46px; font-size: 13px; color: #9A9EA3; }
     el.innerHTML = 'Starts in ' + (dd ? '<b>' + dd + '</b>d ' : '') + '<b>' + pad(hh) + '</b>h <b>' + pad(mm) + '</b>m <b>' + pad(ss) + '</b>s';
   }
   setInterval(tick, 1000);
+
+  // ---------- Ask Danny ----------
+  var CONTACT_ENDPOINT = '';   // fallback only: set the form address in Admin → Site & agenda → Settings
+  (function () {
+    var M = document.getElementById('askM'), F = document.getElementById('askF'), E = document.getElementById('askErr'), last = null;
+    function open() { last = document.activeElement; M.classList.add('open'); M.setAttribute('aria-hidden', 'false'); setTimeout(function () { F.name.focus(); }, 60); }
+    function close() { M.classList.remove('open'); M.setAttribute('aria-hidden', 'true'); if (last) last.focus(); }
+    document.getElementById('askOpen').onclick = open;
+    F.lob.addEventListener('change', function () { var o = F.lob.value === 'Other'; document.getElementById('lobOtherWrap').hidden = !o; if (o) F.lobOther.focus(); });
+    F.addEventListener('input', function (e) { if (e.target.classList) e.target.classList.remove('bad'); });
+    document.getElementById('askX').onclick = close;
+    M.addEventListener('click', function (e) { if (e.target === M) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && M.classList.contains('open')) close(); });
+    F.addEventListener('submit', function (e) {
+      e.preventDefault(); E.hidden = true;
+      var lob = F.lob.value, other = F.lobOther.value.trim();
+      var d = { name: F.name.value.trim(), email: F.email.value.trim(), lob: lob === 'Other' ? 'Other: ' + other : lob, topic: (F.querySelector('input[name=topic]:checked') || {}).value || 'Question', message: F.message.value.trim(), website: F.website.value, page: location.href };
+      var miss = [];
+      [['name', !d.name], ['email', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)], ['lob', !lob], ['lobOther', lob === 'Other' && !other], ['message', !d.message]].forEach(function (p) { F[p[0]].classList.toggle('bad', p[1]); if (p[1]) miss.push(p[0]); });
+      if (miss.length) { E.textContent = 'Please fill in the highlighted fields.'; E.hidden = false; F[miss[0]].focus(); return; }
+      if (d.website) return;                         // bot trap
+      var endpoint = (data && data.contactEndpoint) || CONTACT_ENDPOINT;
+      if (!endpoint) { E.textContent = 'The form isn’t connected yet. Please try again soon.'; E.hidden = false; return; }
+      var b = document.getElementById('askSend'); b.disabled = true;
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); })
+        .then(function () {
+          document.getElementById('askBody').innerHTML = '<div class="askok"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Got it, thank you!</h3><p>Danny will get back to you soon.</p></div>';
+        })
+        .catch(function () { E.textContent = 'Something went wrong sending your message. Please try again.'; E.hidden = false; })
+        .finally(function () { b.disabled = false; });
+    });
+  })();
   var booked = {};
   function loadBooked() {
     return fetch('booked.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { taken: [] }; })

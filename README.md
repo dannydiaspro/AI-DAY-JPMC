@@ -1,4 +1,4 @@
-# AI Day with Microsoft
+# AI Days with Microsoft
 
 | File | What it is | Who sees it |
 |---|---|---|
@@ -6,6 +6,7 @@
 | `agenda.html` | This week's Copilot Pulse agenda + Copilot Clinic 20-minute slots | Everyone |
 | `library.html` | Past Pulse sessions, how-tos, resources | Everyone |
 | `agenda.json` | Agenda content: date, times, rooms, Zoom links, recorded on/off | Edited in `admin.html` → Site & agenda |
+| `relay/` | Azure Function for the Ask Danny form (deploy to Azure, not GitHub) | See DEPLOY.md Part 6 |
 | `booked.json` | Taken Clinic slots (times only) | Written every 15 min by the sync Action |
 | `library.json` | Library content | Edited via `library.html?edit` |
 | `admin.html` | Your private session-notes portal | Only you (needs your token; notes live in a private repo) |
@@ -42,3 +43,7 @@ One-time setup:
 Each note is saved as `sessions/YYYY-MM-DD/HHMMSS-<session>-<title>.md`, with Notes, Ideas, Use cases,
 Pain points and Follow-ups. Use **All notes** to browse by date, filter, edit or delete.
 Click **Lock** when you're done on a shared computer.
+
+
+## Full setup
+See **DEPLOY.md** for the step-by-step manual: website, Bookings, calendar sync, White Glove, private notes repo, Azure form relay, email alerts and the Admin portal.

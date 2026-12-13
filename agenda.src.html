@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>This week’s agenda · AI Day with Microsoft</title>
+<title>This week’s agenda · AI Days with Microsoft</title>
 <meta name="description" content="This week’s Copilot Pulse agenda and Copilot Clinic times at the JPMorgan Chase Plano office.">
 <style>
 @font-face { font-family: 'Selawik'; src: url(assets/Selawik-Regular.ttf); font-weight: 400; }
@@ -68,6 +68,12 @@ a.slot:hover { border-color: var(--bronze); transform: translateY(-1px); }
 .slot { position: relative; }
 a.slot:not(.past) .sd { animation-delay: calc(var(--i, 0) * .25s); }
 .agdates { margin-top: 18px; margin-bottom: 14px; }
+.vtabs { display: flex; gap: 8px; margin: 20px 0 4px; flex-wrap: wrap; }
+.vt { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--soft); background: #fff; border: 1.5px solid #E2D6C7; border-radius: 999px; padding: 9px 16px; text-decoration: none; }
+.vt svg { width: 18px; height: 18px; }
+.vt:hover { border-color: var(--bronze); color: var(--bronze); }
+.vt[aria-current=page] { background: var(--ink); border-color: var(--ink); color: #fff; }
+section[hidden] { display: none !important; }
 .sh .shine { color: var(--bronze); }
 .btn.off { background: #E7E4DF; color: #8A8F95; pointer-events: none; box-shadow: none; }
 .notice { position: relative; display: flex; align-items: center; gap: 10px; margin-top: 18px; background: #FFF4E0; color: #7A5536; border: 1px solid #F0D9B5; border-radius: 12px; padding: 12px 16px; font-size: 16px; font-weight: 600; }
@@ -125,10 +131,10 @@ body.editing [contenteditable]:empty::before { content: attr(data-ph); color: #A
     <div class="logos">
       <img class="ms" src="assets/microsoft-logo.png" alt="Microsoft"><span class="sep"></span><img class="jpm" src="assets/jpmorgan-logo.png" alt="J.P. Morgan">
     </div>
-    <a class="back" href="index.html">← Back to AI Day with Microsoft</a>
+    <a class="back" href="index.html">← Back to AI Days with Microsoft</a>
   </header>
   <main id="app" aria-live="polite"></main>
-  <footer>AI Day with Microsoft · Hosted by Danny Dias, Microsoft</footer>
+  <footer>AI Days with Microsoft · Hosted by Danny Dias, Microsoft</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -251,9 +257,11 @@ var DEFAULT_AGENDA = /*__DEFAULT__*/null;
     for (var m = S.mins(c.start || '15:00'); m + len <= S.mins(c.end || '17:00'); m += len) closed.push(st.slotClosed(m) ? 1 : 0);
     return JSON.stringify([st.date, st.next.map(function (v) { return v.date; }), st.pulseClosed, st.clinicClosed, st.stale, closed, data, booked]);
   }
+  var view = location.hash === '#clinic' ? 'clinic' : 'pulse';
+  window.addEventListener('hashchange', function () { var v = location.hash === '#clinic' ? 'clinic' : 'pulse'; if (v !== view) { view = v; if (data) { render(); window.scrollTo({ top: 0 }); } } });
   function render() {
     app.textContent = '';
-    app.appendChild(el('h1', '', 'This week’s agenda'));
+    app.appendChild(el('h1', '', EDIT ? 'This week’s agenda' : (view === 'clinic' ? 'Clinic open times' : 'This week’s agenda')));
     var S = window.AIDaySchedule;
     var st = S.state(data), next = st.next, nd = st.date;
     if (!EDIT) app.appendChild(nd ? dateBlock(st) : tbcBlock());
@@ -274,6 +282,12 @@ var DEFAULT_AGENDA = /*__DEFAULT__*/null;
 
     // Copilot Pulse
     var p = data.pulse;
+    if (!EDIT) {
+      var tabs = html('div', 'vtabs', '<a href="#pulse" class="vt" data-v="pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg>Pulse agenda</a>' +
+        '<a href="#clinic" class="vt" data-v="clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Clinic open times</a>');
+      tabs.querySelectorAll('.vt').forEach(function (t) { if (t.dataset.v === view) t.setAttribute('aria-current', 'page'); });
+      app.appendChild(tabs);
+    }
     var ps = el('section'); ps.id = 'pulse';
     ps.appendChild(html('div', 'sh', ICON.pulse + 'Copilot Pulse · ' + (nd ? '<span class="' + (EDIT ? '' : 'shine') + '">' + escapeHtml(S.short(nd)) + '</span> · ' : 'Date TBC · ') + fmt(p.start) + ' – ' + fmt(p.end) + ' ' + S.ampm(p.end) + ' ' + recBadge(p.recorded !== false)));
     ps.appendChild(modes(p));
@@ -310,6 +324,7 @@ var DEFAULT_AGENDA = /*__DEFAULT__*/null;
     var past = el('a', 'pastl vw', 'Missed one? Watch past Pulse sessions →'); past.href = 'library.html#pulse'; ps.appendChild(past);
     app.appendChild(ps);
 
+    if (!EDIT && view !== 'pulse') ps.hidden = true;
     // Copilot Clinic (20-minute slots)
     var c = data.clinic;
     var len = Math.max(5, +c.slotMinutes || 20);
@@ -337,6 +352,7 @@ var DEFAULT_AGENDA = /*__DEFAULT__*/null;
     cs.appendChild(grid);
     var full = !EDIT && nd && !st.clinicClosed && openIdx === 0;
     cs.appendChild(bookBtn(c.bookUrl, 'Book a slot', EDIT || (!st.clinicClosed && !full), st.noDates ? 'Opens once the date is set' : full ? 'Fully booked' : 'All slots have passed'));
+    if (!EDIT && view !== 'clinic') cs.hidden = true;
     app.appendChild(cs);
   }
 

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Admin · AI Day with Microsoft</title>
+<title>Admin · AI Days with Microsoft</title>
 <style>
 @font-face { font-family: 'Selawik'; src: url(assets/Selawik-Regular.ttf); font-weight: 400; }
 @font-face { font-family: 'Selawik'; src: url(assets/Selawik-Bold.ttf); font-weight: 600 800; }
 :root { --ink:#31373D; --bronze:#936845; --soft:#5A5F66; --mute:#8A8F95; --line:#E6DED3; --bg:#F7F6F3; --red:#B3261E; --green:#2E7D4F; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { font-family: 'Segoe UI', 'Selawik', system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.45; }
+body { font-family: 'Selawik', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.45; }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px 80px; }
 header { display: flex; align-items: center; gap: 14px; padding: 26px 0 8px; flex-wrap: wrap; }
 header h1 { margin: 0; font-size: 26px; letter-spacing: -.5px; }
@@ -96,6 +96,19 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
 .note .body h4 { margin: 12px 0 2px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bronze); }
 .note .body p { margin: 0; white-space: pre-wrap; font-size: 15px; }
 .empty { color: var(--mute); font-size: 15px; padding: 10px 4px; }
+
+.cnt { display: inline-block; min-width: 20px; padding: 1px 7px; border-radius: 999px; background: #B3261E; color: #fff; font-size: 12px; margin-left: 4px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 12px; }
+.stat { background: #F7F6F3; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 13px; color: var(--soft); }
+.stat b { display: block; font-size: 20px; color: var(--ink); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.fchip { font: inherit; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid #D8CFC3; background: #fff; cursor: pointer; color: var(--soft); }
+.fchip[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.rq { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 10px; }
+.rq .h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rq .h b { font-size: 15.5px; margin-right: auto; }
+.rq .meta2 { font-size: 13px; color: var(--mute); margin-top: 4px; }
+.rq .bd { white-space: pre-wrap; font-size: 14.5px; margin-top: 10px; color: var(--ink); }
 @media (max-width: 820px) { .g2, .g3, .g4 { grid-template-columns: 1fr 1fr; } .arow { grid-template-columns: 1fr 1fr; } .arow .wide { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } }
 </style>
@@ -114,6 +127,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="site" aria-selected="true" type="button">Site &amp; agenda</button>
     <button class="tab" role="tab" data-tab="notes" aria-selected="false" type="button">Session notes</button>
+    <button class="tab" role="tab" data-tab="req" aria-selected="false" type="button">Requests <span class="cnt" id="reqCnt" hidden></span></button>
     <button class="tab" role="tab" data-tab="conn" aria-selected="false" type="button">Connections</button>
   </div>
 
@@ -167,6 +181,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
           <label class="f">&nbsp;<label class="c"><input type="checkbox" data-k="clinic.recorded"> Recorded</label></label>
         </div>
         <div class="slots" id="slotPreview"></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="ico" style="background:#F3EBE1"><svg viewBox="0 0 24 24" fill="none" stroke="#936845" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></span>Settings</h2>
+        <p class="hint">The “Ask Danny” form sends messages to this address (your Azure Function). Leave empty to show “not connected yet”.</p>
+        <label class="f">Ask Danny form address<input type="url" data-k="contactEndpoint" placeholder="https://your-app.azurewebsites.net/api/ask"></label>
       </div>
 
       <div class="pubbar">
@@ -223,6 +243,24 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
     </div>
   </div>
 
+  <!-- ================= REQUESTS ================= -->
+  <div id="tab-req" hidden>
+    <div class="card need" id="reqNeed"><p>Connect your private notes repository first. Requests from the “Ask Danny” form are saved there as issues.</p><button class="btn" type="button" data-goto="conn">Open Connections</button></div>
+    <div id="reqEd" hidden>
+      <div class="card">
+        <div class="row"><h2 style="margin-right:auto">Ask Danny requests</h2>
+          <select id="reqState" style="width:auto"><option value="open">Open</option><option value="closed">Done</option><option value="all">All</option></select>
+          <button class="btn line small" id="bReqRefresh" type="button">Refresh</button>
+          <a class="btn line small" id="bReqGh" href="#" target="_blank" rel="noopener">Open in GitHub</a></div>
+        <p class="hint">Each form message becomes an issue in your private notes repo. GitHub emails you when one arrives.</p>
+        <div class="stats" id="reqStats"></div>
+        <div class="filters" id="reqFilters"></div>
+        <div id="reqList"></div>
+        <div class="msg" id="reqMsg"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= CONNECTIONS ================= -->
   <div id="tab-conn" hidden>
     <section class="card">
@@ -241,14 +279,14 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
     </section>
     <section class="card">
       <h2>2 · Private notes repository <span class="pill" id="notesStatus">Not connected</span></h2>
-      <p class="hint">Where session notes are saved, e.g. a private repo under your Microsoft GitHub account. Public and internal repos are refused.</p>
+      <p class="hint">Where session notes and “Ask Danny” requests are saved, e.g. a private repo under your Microsoft GitHub account. Public and internal repos are refused.</p>
       <div class="g4">
         <label class="f">Owner<input type="text" id="cNotesOwner" placeholder="your Microsoft GitHub account or org" autocomplete="off"></label>
         <label class="f">Repository<input type="text" id="cNotesRepo" placeholder="ai-day-jpmc-notes" autocomplete="off"></label>
         <label class="f">Branch<input type="text" id="cNotesBranch" value="main" autocomplete="off"></label>
         <label class="f">Folder<input type="text" id="cNotesFolder" value="sessions" autocomplete="off"></label>
       </div>
-      <label class="f" style="margin-top:12px">Token for this repo <small>fine-grained · Contents: Read and write on this repo only</small><input type="password" id="cNotesToken" placeholder="github_pat_…" autocomplete="off"></label>
+      <label class="f" style="margin-top:12px">Token for this repo <small>fine-grained · Contents and Issues: Read and write on this repo only</small><input type="password" id="cNotesToken" placeholder="github_pat_…" autocomplete="off"></label>
       <div class="row" style="margin-top:12px"><label class="c"><input type="checkbox" id="cNotesRemember"> Remember on this device</label>
         <button class="btn" id="bNotesConnect" type="button" style="margin-left:auto">Connect notes</button></div>
       <div class="msg" id="notesMsg"></div>
@@ -295,7 +333,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
   // ---------- tabs ----------
   function showTab(name) {
     document.querySelectorAll('.tabs .tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === name)); });
-    ['site', 'notes', 'conn'].forEach(function (n) { $('tab-' + n).hidden = n !== name; });
+    ['site', 'notes', 'req', 'conn'].forEach(function (n) { $('tab-' + n).hidden = n !== name; });
+    if (name === 'req' && conn.notes) loadRequests();
   }
   document.querySelectorAll('.tabs .tab').forEach(function (t) { t.onclick = function () { showTab(t.dataset.tab); }; });
   document.querySelectorAll('[data-goto]').forEach(function (b) { b.onclick = function () { showTab(b.dataset.goto); }; });
@@ -346,7 +385,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
       if (!repo.private || vis === 'public') throw Object.assign(new Error('This repository is PUBLIC, so anyone could read your notes. Use a private repository.'), { status: 0 });
       conn.notes = c; setStatus('notes', true, 'Connected · ' + repo.full_name + ' (private)');
       if (!quiet) msg('notesMsg', 'ok', 'Connected to ' + repo.full_name + ' (private).');
-      $('notesNeed').hidden = true; $('notesEd').hidden = false; resetForm();
+      $('notesNeed').hidden = true; $('notesEd').hidden = false; resetForm(); setTimeout(loadRequests, 0);
       return true;
     }).catch(function (e) { conn.notes = null; setStatus('notes', false, 'Not connected'); if (!quiet) msg('notesMsg', 'err', e.status === 0 ? e.message : explain(e)); return false; });
   }
@@ -360,7 +399,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
   };
   $('bLockAll').onclick = function () {
     ['site', 'notes'].forEach(function (k) { sessionStorage.removeItem(KEYS[k][1]); localStorage.removeItem(KEYS[k][1]); setStatus(k, false, 'Locked'); });
-    conn.site = conn.notes = null; $('siteEd').hidden = true; $('siteNeed').hidden = false; $('notesEd').hidden = true; $('notesNeed').hidden = false; $('days').textContent = '';
+    conn.site = conn.notes = null; $('siteEd').hidden = true; $('siteNeed').hidden = false; $('notesEd').hidden = true; $('notesNeed').hidden = false; $('days').textContent = ''; $('reqEd').hidden = true; $('reqNeed').hidden = false; $('reqCnt').hidden = true;
     showTab('conn');
   };
 
@@ -492,6 +531,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
   $('bPublish').onclick = function () {
     var problems = [];
     ['pulse', 'clinic'].forEach(function (k) { var b = agenda[k]; if (b.start && b.end && b.start >= b.end) problems.push((k === 'pulse' ? 'Copilot Pulse' : 'Copilot Clinic') + ': the end time must be after the start time.'); ['zoom', 'bookUrl'].forEach(function (f) { if (b[f] && !/^https:\/\//i.test(b[f])) problems.push((k === 'pulse' ? 'Pulse' : 'Clinic') + ' ' + (f === 'zoom' ? 'Zoom link' : 'booking link') + ' must start with https://'); }); });
+    if (agenda.contactEndpoint && !/^https:\/\//i.test(agenda.contactEndpoint)) problems.push('The Ask Danny form address must start with https://');
     if (problems.length) { msg('pubMsg', 'err', problems.join(' ')); return; }
     agenda.contentFor = $('sContentFor').value || '';
     agenda.updated = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -604,6 +644,57 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(147,104,69,.
   $('bCancelEdit').onclick = function () { resetForm(); clearMsg('saveMsg'); };
   $('bRefresh').onclick = listDays; $('search').addEventListener('input', applyFilter);
   ['fDate', 'fSession', 'fTitle'].forEach(function (id) { $(id).addEventListener('input', updatePath); $(id).addEventListener('change', updatePath); });
+
+
+  // =====================================================================
+  // REQUESTS (Ask Danny form → issues in the notes repo)
+  // =====================================================================
+  var reqItems = [], reqFilter = '';
+  function lbl(i, prefix) { var l = (i.labels || []).map(function (x) { return x.name; }).filter(function (n) { return n.indexOf(prefix) === 0; })[0]; return l ? l.slice(prefix.length) : ''; }
+  function field(body, name) { var m = (body || '').match(new RegExp('\\*\\*' + name + ':\\*\\*\\s*(.+)')); return m ? m[1].trim() : ''; }
+  function loadRequests() {
+    var c = conn.notes; if (!c) return; clearMsg('reqMsg');
+    $('reqNeed').hidden = true; $('reqEd').hidden = false;
+    $('bReqGh').href = 'https://github.com/' + c.owner + '/' + c.repo + '/issues?q=label%3Aask-danny';
+    $('reqList').textContent = 'Loading…';
+    var st = $('reqState').value;
+    gh(c, 'GET', '/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo) + '/issues?labels=ask-danny&per_page=100&state=' + st).then(function (items) {
+      reqItems = (items || []).filter(function (i) { return !i.pull_request; });
+      if (st === 'open') { $('reqCnt').textContent = reqItems.length; $('reqCnt').hidden = !reqItems.length; }
+      renderRequests();
+    }).catch(function (e) { $('reqList').textContent = ''; msg('reqMsg', 'err', e.status === 403 ? 'The notes token needs “Issues: Read and write” on this repo (Connections tab).' : explain(e)); });
+  }
+  function renderRequests() {
+    var by = {}, lobs = {};
+    reqItems.forEach(function (i) { var t = lbl(i, '') ; var topic = ['question', 'use-case', 'session-request', 'other'].filter(function (x) { return (i.labels || []).some(function (l) { return l.name === x; }); })[0] || 'other'; i._topic = topic; i._lob = (field(i.body, 'Line of business') || lbl(i, 'lob:').toUpperCase() || '—'); by[topic] = (by[topic] || 0) + 1; var lk = i._lob.indexOf('Other') === 0 ? 'Other' : i._lob; lobs[lk] = (lobs[lk] || 0) + 1; });
+    var NAMES = { 'question': 'Questions', 'use-case': 'Use case ideas', 'session-request': 'Session requests', 'other': 'Other' };
+    var stats = $('reqStats'); stats.textContent = '';
+    var t = el('div', 'stat'); t.innerHTML = '<b>' + reqItems.length + '</b>Total'; stats.appendChild(t);
+    Object.keys(NAMES).forEach(function (k) { if (by[k]) { var d = el('div', 'stat'); d.innerHTML = '<b>' + by[k] + '</b>' + NAMES[k]; stats.appendChild(d); } });
+    Object.keys(lobs).sort().forEach(function (k) { var d = el('div', 'stat'); d.innerHTML = '<b>' + lobs[k] + '</b>' + k.replace(/[<>&]/g, ''); stats.appendChild(d); });
+    var f = $('reqFilters'); f.textContent = '';
+    [['', 'All']].concat(Object.keys(NAMES).filter(function (k) { return by[k]; }).map(function (k) { return [k, NAMES[k]]; })).forEach(function (p) {
+      var b = el('button', 'fchip', p[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(reqFilter === p[0])); b.onclick = function () { reqFilter = p[0]; renderRequests(); }; f.appendChild(b);
+    });
+    var list = $('reqList'); list.textContent = '';
+    var shown = reqItems.filter(function (i) { return !reqFilter || i._topic === reqFilter; });
+    if (!shown.length) { list.appendChild(el('div', 'empty', reqItems.length ? 'Nothing in this filter.' : 'No requests yet.')); return; }
+    shown.forEach(function (i) {
+      var card = el('div', 'rq'), h = el('div', 'h');
+      h.appendChild(el('b', '', field(i.body, 'From') || i.title));
+      h.appendChild(el('span', 'pill', NAMES[i._topic] || 'Other'));
+      var lp = el('span', 'pill', i._lob); lp.style.background = '#EEF1F4'; lp.style.color = '#5A5F66'; h.appendChild(lp);
+      var done = el('button', 'btn line small', i.state === 'open' ? 'Mark done' : 'Reopen'); done.type = 'button';
+      done.onclick = function () { done.disabled = true; gh(conn.notes, 'PATCH', '/repos/' + encodeURIComponent(conn.notes.owner) + '/' + encodeURIComponent(conn.notes.repo) + '/issues/' + i.number, { state: i.state === 'open' ? 'closed' : 'open' }).then(loadRequests).catch(function (e) { done.disabled = false; msg('reqMsg', 'err', explain(e)); }); };
+      h.appendChild(done);
+      var gl = el('a', 'btn line small', 'GitHub'); gl.href = i.html_url; gl.target = '_blank'; gl.rel = 'noopener'; h.appendChild(gl);
+      card.appendChild(h);
+      card.appendChild(el('div', 'meta2', (field(i.body, 'Received') || new Date(i.created_at).toLocaleString()) + ' · #' + i.number));
+      var msgText = (i.body || '').split('\n---\n')[1] || ''; card.appendChild(el('div', 'bd', msgText.trim()));
+      list.appendChild(card);
+    });
+  }
+  $('reqState').onchange = loadRequests; $('bReqRefresh').onclick = loadRequests;
 
   // ---------- start ----------
   var saved = fillConnForm();
